@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  background: #f4f4f9;
+
+  /* Estilos para la barra de desplazamiento */
+  /* Para navegadores basados en WebKit (Chrome, Safari, Edge) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.app-wrapper {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 70px;
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  color: #fff;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease, left 0.3s ease;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 1000;
+}
+
+.sidebar:hover {
+  width: 250px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 18px;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar:hover h2 {
+  opacity: 1;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar span {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar:hover span {
+  opacity: 1;
+}
+
+.logout {
+  background: #ff4b2b;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.logout:hover {
+  background: #ff1e00;
+}
+
+/* Contenido */
+.content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  margin-left: 70px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Overlay (fondo semitransparente al expandir menú) */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* Cuando la sidebar está expandida */
+.sidebar:hover ~ .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Botón hamburguesa */
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 24px;
+  background: #7f00ff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  z-index: 1100;
+  cursor: pointer;
+}
+
+/* --- Responsive para móviles --- */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -250px;
+    width: 250px;
+  }
+  .sidebar:hover {
+    width: 250px;
+  }
+  .sidebar h2,
+  .sidebar span {
+    opacity: 1;
+  }
+  .content {
+    margin-left: 0;
+  }
+  .menu-btn {
+    display: block;
+  }
+  /* Sidebar activa en móviles */
+  .sidebar.active {
+    left: 0;
+  }
+  .overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}

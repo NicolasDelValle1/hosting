@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Fondo general de la página */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Contenido principal */
+.content {
+    flex: 1;
+    padding: 30px;
+    margin-left: 70px;
+    transition: margin-left 0.3s ease;
+    padding-top: 80px;
+    max-width: 900px; /* Limita el ancho para mejor lectura */
+    margin: 0 auto; /* Centra el contenido */
+}
+
+/* Tarjetas de información */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin-bottom: 25px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    color: #fff;
+}
+
+h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #fdbb2d;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+p {
+    color: #e0e0e0;
+}
+
+/* Estilo para los campos de actualizar peso */
+.input-group {
+    margin-top: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#add-weight-btn {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 20px;
+    width: 100%;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#add-weight-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(255, 65, 108, 0.5);
+}
+
+/* Estilo para las etiquetas de la gráfica */
+#weight-chart {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#routines-completed p {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin: 10px 0;
+    color: #f0f0f0;
+}

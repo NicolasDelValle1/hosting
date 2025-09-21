@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Usuarios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="showForm('login', event)">Iniciar Sesión</div>
+      <div class="tab" onclick="showForm('register', event)">Registrarse</div>
+    </div>
+
+    <!-- Formulario Login -->
+    <form id="login" class="active" onsubmit="goToNutrition(event)">
+      <h2>Iniciar Sesión</h2>
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <!-- Formulario Registro -->
+    <form id="register">
+      <h2>Registro</h2>
+      <input type="text" placeholder="Nombre completo" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="password" placeholder="Contraseña" required>
+
+      <h3>Datos Médicos</h3>
+      <select required>
+        <option value="">Selecciona una condición</option>
+        <option value="ninguna">Ninguna</option>
+        <option value="diabetes">Diabetes</option>
+        <option value="hipertension">Hipertensión</option>
+        <option value="otra">Otra</option>
+      </select>
+
+      <h3>Objetivo</h3>
+      <select required>
+        <option value="">Selecciona tu objetivo</option>
+        <option value="bajar_peso">Bajar de peso</option>
+        <option value="aumentar_masa">Aumentar masa muscular</option>
+        <option value="resistencia">Mejorar resistencia</option>
+      </select>
+
+      <button type="submit">Registrarse</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

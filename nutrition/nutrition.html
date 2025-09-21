@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Nutrición</title>
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="nutrition.css">
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <aside class="sidebar">
+        <h2>💪 FitLife</h2>
+        <nav>
+            <ul>
+                <li><a href="../nutrition/nutrition.html">🍎 <span>Nutrición</span></a></li>
+                <li><a href="../routines/routines.html">🏋️ <span>Rutinas</span></a></li>
+                <li><a href="../progress/progress.html">📊 <span>Progreso</span></a></li>
+                <li><a href="../settings/settings.html">⚙️ <span>Configuración</span></a></li>
+                <li><a href="../index/index.html" class="logout">🚪 <span>Cerrar Sesión</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+    <main class="content">
+        <header>
+            <h1>🍎 Tu Plan Nutricional</h1>
+        </header>
+
+        <section class="card">
+            <h2>Menú del Día</h2>
+            <ul id="daily-menu"></ul>
+        </section>
+    </main>
+
+    <script src="nutrition.js"></script>
+    <script src="../layout/layout.js"></script>
+</body>
+</html>

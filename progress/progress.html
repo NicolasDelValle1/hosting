@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progreso</title>
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="progress.css">
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <aside class="sidebar">
+        <h2>💪 FitLife</h2>
+        <nav>
+            <ul>
+                <li><a href="../nutrition/nutrition.html">🍎 <span>Nutrición</span></a></li>
+                <li><a href="../routines/routines.html">🏋️ <span>Rutinas</span></a></li>
+                <li><a href="../progress/progress.html">📊 <span>Progreso</span></a></li>
+                <li><a href="../settings/settings.html">⚙️ <span>Configuración</span></a></li>
+                <li><a href="../index/index.html" class="logout">🚪 <span>Cerrar Sesión</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+    <div class="overlay" onclick="toggleMenu()"></div>
+    <main class="content">
+        <header>
+            <h1>📊 Tu Progreso</h1>
+            <p>Mira tus avances y mantente motivado.</p>
+        </header>
+        <section class="card">
+            <h2>Evolución de peso</h2>
+            <canvas id="weight-chart"></canvas>
+        </section>
+        <section class="card">
+            <h2>Actualizar Peso</h2>
+            <div class="input-group">
+                <label for="new-weight">Peso actual (kg):</label>
+                <input type="number" id="new-weight" placeholder="Ingresa tu peso actual">
+            </div>
+            <button id="add-weight-btn">Agregar peso</button>
+        </section>
+        <section class="card">
+            <h2>Rutinas completadas</h2>
+            <div id="routines-completed">
+                <p><strong>Total:</strong> <span id="total-routines">0</span></p>
+                <p><strong>Esta semana:</strong> <span id="weekly-routines">0</span></p>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../layout/layout.js"></script>
+    <script src="progress.js"></script>
+</body>
+</html>

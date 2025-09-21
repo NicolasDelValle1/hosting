@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración</title>
+    <link rel="stylesheet" href="../layout/layout.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <aside class="sidebar">
+        <h2>💪 FitLife</h2>
+        <nav>
+            <ul>
+                <li><a href="../nutrition/nutrition.html">🍎 <span>Nutrición</span></a></li>
+                <li><a href="../routines/routines.html">🏋️ <span>Rutinas</span></a></li>
+                <li><a href="../progress/progress.html">📊 <span>Progreso</span></a></li>
+                <li><a href="../settings/settings.html">⚙️ <span>Configuración</span></a></li>
+                <li><a href="../index/index.html" class="logout">🚪 <span>Cerrar Sesión</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+    <main class="content">
+        <header>
+            <h1>⚙️ Configuración</h1>
+            <p>Administra tu información de perfil.</p>
+        </header>
+
+        <section class="card">
+            <h2>Datos de Usuario</h2>
+            <form id="profile-form">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Correo electrónico:</label>
+                <input type="email" id="email" name="email" disabled>
+
+                <label for="goal">Objetivo:</label>
+                <select id="goal" name="goal" required>
+                    <option value="bajar_peso">Bajar de peso</option>
+                    <option value="aumentar_masa">Aumentar masa muscular</option>
+                    <option value="resistencia">Mejorar resistencia</option>
+                    <option value="otra">Otra</option>
+                </select>
+
+                <label for="medical">Condición médica:</label>
+                <select id="medical" name="medical" required>
+                    <option value="ninguna">Ninguna</option>
+                    <option value="diabetes">Diabetes</option>
+                    <option value="hipertension">Hipertensión</option>
+                    <option value="otra">Otra</option>
+                </select>
+
+                <button type="submit">Guardar Cambios</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="../layout/layout.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
